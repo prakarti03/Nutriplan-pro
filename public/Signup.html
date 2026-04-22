@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NutriPlan Pro — Create Account</title>
+  <link rel="stylesheet" href="css/style1.css">
+</head>
+<body style="background:var(--off-white)">
+
+<nav class="navbar" id="navbar">
+  <a href="home.html" class="nav-brand"><span class="leaf">🌿</span>Nutri<span>Plan</span> Pro</a>
+  <ul class="nav-links">
+    <li><a href="home.html#features">Features</a></li>
+    <li><a href="home.html#how">How It Works</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="Signin.html" class="btn-nav-ghost">Log In</a>
+  </div>
+  <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="auth-page">
+  <div class="auth-visual">
+    <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=900&q=80" alt="Nutrition">
+    <div class="auth-visual-overlay">
+      <h2>Start your transformation today</h2>
+      <p>Create your free account and get matched with a certified dietician who will craft your personalised nutrition plan.</p>
+      <div class="auth-trust">
+        <div class="trust-pill">✓ Free to Join</div>
+        <div class="trust-pill">✓ Certified Dieticians</div>
+        <div class="trust-pill">✓ Results in 30 Days</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-form-side">
+    <div class="auth-box">
+      <div class="auth-box-header">
+        <div class="section-label">Join Free</div>
+        <h1>Create your account</h1>
+        <p>Join 12,000+ members already on their wellness journey.</p>
+      </div>
+
+      <form action="/signup" method="post">
+        <div class="auth-field">
+          <label class="auth-label" for="username">Username</label>
+          <div class="auth-input-wrap">
+            <span class="auth-icon">👤</span>
+            <input type="text" id="username" name="username" placeholder="Choose a username" required autocomplete="username">
+          </div>
+        </div>
+        <div class="auth-field">
+          <label class="auth-label" for="email">Email Address</label>
+          <div class="auth-input-wrap">
+            <span class="auth-icon">✉️</span>
+            <input type="email" id="email" name="email" placeholder="Your email address" required autocomplete="email">
+          </div>
+        </div>
+        <div class="auth-field">
+          <label class="auth-label" for="password">Password</label>
+          <div class="auth-input-wrap">
+            <span class="auth-icon">🔒</span>
+            <input type="password" id="password" name="password" placeholder="Create a password" required autocomplete="new-password">
+          </div>
+        </div>
+        <button type="submit" class="btn-auth">Create Account &nbsp;→</button>
+      </form>
+
+      <div class="auth-divider"><span>already a member?</span></div>
+      <div class="auth-alt-link">Already have an account? <a href="Signin.html">Sign in →</a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Preserved from original
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("msg") === "invalid") {
+    alert("User not found. Please signup first.");
+  }
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
+  document.getElementById('navToggle').addEventListener('click', () => nav.classList.toggle('nav-mobile-open'));
+</script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NutriPlan Pro — Dashboard</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link rel="stylesheet" href="css/style1.css">
+</head>
+<body style="background:#f0f4f1">
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar" style="background:rgba(10,15,13,0.97)">
+  <a href="home.html" class="nav-brand"><span class="leaf">🌿</span>Nutri<span>Plan</span> Pro</a>
+  <ul class="nav-links">
+    <li><a href="#">Dashboard</a></li>
+    <li><a href="#">My Plan</a></li>
+    <li><a href="#">Progress</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="Signin.html" class="btn-nav-ghost">Log Out</a>
+  </div>
+  <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="dash-wrapper">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-avatar">
+      <div class="avatar-circle">🌿</div>
+      <h3>Welcome!</h3>
+      <span>New Client</span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-nav-item active"><span class="icon">📋</span> Registration Form</div>
+      <div class="sidebar-nav-item"><span class="icon">🥗</span> My Diet Plan</div>
+      <div class="sidebar-nav-item"><span class="icon">📊</span> Progress Tracker</div>
+      <div class="sidebar-nav-item"><span class="icon">💬</span> Messages</div>
+      <div class="sidebar-nav-item"><span class="icon">🔔</span> Notifications</div>
+      <div class="sidebar-nav-item"><span class="icon">⚙️</span> Settings</div>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="Signin.html"><span>🚪</span> Sign Out</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="dash-main">
+    <div class="dash-header">
+      <h1>Client Registration</h1>
+      <p>Complete your profile so our dieticians can craft your personalised plan.</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-icon green">🎯</div><div class="stat-text"><h4>3</h4><p>Steps to Complete</p></div></div>
+      <div class="stat-card"><div class="stat-icon gold">⏱️</div><div class="stat-text"><h4>~5 min</h4><p>Time Required</p></div></div>
+      <div class="stat-card"><div class="stat-icon blue">✅</div><div class="stat-text"><h4>Free</h4><p>First Consultation</p></div></div>
+    </div>
+
+    <!-- Stepper -->
+    <div class="stepper">
+      <div class="step-item">
+        <div class="step-circle active" id="sc1">1</div>
+        <div class="step-label active" id="sl1">Account</div>
+      </div>
+      <div class="step-connector" id="conn1"></div>
+      <div class="step-item">
+        <div class="step-circle" id="sc2">2</div>
+        <div class="step-label" id="sl2">Personal Info</div>
+      </div>
+      <div class="step-connector" id="conn2"></div>
+      <div class="step-item">
+        <div class="step-circle" id="sc3">3</div>
+        <div class="step-label" id="sl3">Lifestyle</div>
+      </div>
+    </div>
+
+    <!-- Hidden progress bar for JS compat -->
+    <div class="progress" style="display:none"><div class="progress-bar"></div></div>
+
+    <!-- FORM CARD -->
+    <div class="form-card" id="formCard">
+      <div class="form-card-header">
+        <h2 id="stepTitle">Step 1 — Account Details</h2>
+        <p id="stepDesc">Create your client account to get started</p>
+      </div>
+      <div class="form-card-body">
+
+        <form action="/submit" method="post" id="form">
+
+          <!-- STEP 1 -->
+          <div class="step active">
+            <div class="step-section-title">Account Information</div>
+            <div class="form-grid">
+              <div class="field-wrap full">
+                <label class="field-label" for="name">Full Name</label>
+                <div class="field-inner"><span class="field-icon">👤</span><input type="text" id="name" name="name" placeholder="Enter your full name"></div>
+              </div>
+              <div class="field-wrap">
+                <label class="field-label" for="email">Email Address</label>
+                <div class="field-inner"><span class="field-icon">✉️</span><input type="email" id="email" name="email" placeholder="your@gmail.com"></div>
+              </div>
+              <div class="field-wrap">
+                <label class="field-label" for="password">Password</label>
+                <div class="field-inner"><span class="field-icon">🔒</span><input type="password" id="password" name="password" placeholder="Create a password"></div>
+              </div>
+            </div>
+            <div class="form-actions">
+              <span></span>
+              <button type="button" class="btn-next-step next">Continue to Personal Info &nbsp;→</button>
+            </div>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="step">
+            <div class="step-section-title">Personal Information</div>
+            <div class="form-grid">
+              <div class="field-wrap">
+                <label class="field-label" for="age">Age</label>
+                <div class="field-inner"><span class="field-icon">🎂</span><input type="number" id="age" name="age" placeholder="Your age" min="1" max="120"></div>
+              </div>
+              <div class="field-wrap">
+                <label class="field-label" for="phone">Phone Number</label>
+                <div class="field-inner"><span class="field-icon">📱</span><input type="tel" id="phone" name="phone" placeholder="10-digit number"></div>
+              </div>
+              <div class="field-wrap">
+                <label class="field-label" for="gender">Gender</label>
+                <div class="field-inner"><span class="field-icon">⚥</span>
+                  <select id="gender" name="gender">
+                    <option value="">Select Gender</option>
+                    <option>Male</option><option>Female</option><option>Other</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-wrap">
+                <label class="field-label" for="goal">Health Goal</label>
+                <div class="field-inner"><span class="field-icon">🎯</span>
+                  <select id="goal" name="goal">
+                    <option value="">Select Your Goal</option>
+                    <option>Weight Loss</option><option>Weight Gain</option>
+                    <option>Muscle Building</option><option>General Fitness</option><option>Medical Diet</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-wrap full">
+                <label class="field-label" for="medical">Medical Conditions</label>
+                <div class="field-inner"><span class="field-icon-textarea">🏥</span><textarea id="medical" name="medical" placeholder="List any medical conditions or write 'None'"></textarea></div>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn-back prev">← Back</button>
+              <button type="button" class="btn-next-step next">Continue to Lifestyle &nbsp;→</button>
+            </div>
+          </div>
+
+          <!-- STEP 3 -->
+          <div class="step">
+            <div class="step-section-title">Lifestyle &amp; Dietary Details</div>
+            <div class="form-grid">
+              <div class="field-wrap">
+                <label class="field-label" for="dietType">Diet Preference</label>
+                <div class="field-inner"><span class="field-icon">🥗</span>
+                  <select id="dietType" name="dietType">
+                    <option value="">Select Diet Type</option>
+                    <option>Vegetarian</option><option>Non-Vegetarian</option><option>Vegan</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-wrap">
+                <label class="field-label" for="activity">Daily Activity Level</label>
+                <div class="field-inner"><span class="field-icon">🏃</span><input type="text" id="activity" name="activity" placeholder="Steps per day (numbers only)"></div>
+              </div>
+              <div class="field-wrap">
+                <label class="field-label" for="height">Height (cm)</label>
+                <div class="field-inner"><span class="field-icon">📏</span><input type="number" id="height" name="height" placeholder="e.g. 170"></div>
+              </div>
+              <div class="field-wrap">
+                <label class="field-label" for="weight">Weight (kg)</label>
+                <div class="field-inner"><span class="field-icon">⚖️</span><input type="number" id="weight" name="weight" placeholder="e.g. 65"></div>
+              </div>
+              <div class="field-wrap">
+                <label class="field-label" for="allergy">Food Allergies</label>
+                <div class="field-inner"><span class="field-icon">⚠️</span><input type="text" id="allergy" name="allergy" placeholder="e.g. nuts, dairy or 'None'"></div>
+              </div>
+              <div class="field-wrap">
+                <label class="field-label" for="address">Address / City</label>
+                <div class="field-inner"><span class="field-icon">📍</span><textarea id="address" name="address" placeholder="City and area" style="min-height:48px;padding-top:13px"></textarea></div>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn-back prev">← Back</button>
+              <button type="submit" class="btn-submit-form" id="submitBtn">
+                <span>🚀</span> Submit My Profile
+              </button>
+            </div>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+    <!-- RESULT (shown after submit) -->
+    <div id="result">
+      <div class="result-header">
+        <div class="result-check">✅</div>
+        <h2>Profile Submitted Successfully!</h2>
+        <p>Your information has been saved. Our dietician will review your profile and get in touch soon.</p>
+      </div>
+      <div class="result-body">
+        <p style="font-size:12px;color:#6b7c75;text-align:center;letter-spacing:1px;text-transform:uppercase;font-weight:700;margin-bottom:16px">Your Submitted Details</p>
+        <div class="result-grid" id="output"></div>
+        <div class="result-actions" style="justify-content:center;margin-top:24px">
+          <a href="dashboard.html" class="btn-next-step" style="text-decoration:none">Submit Another</a>
+          <a href="home.html" class="btn-back" style="text-decoration:none">← Home</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="index.js"></script>
+<script>
+  // Navbar
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 20));
+  document.getElementById('navToggle').addEventListener('click', () => nav.classList.toggle('nav-mobile-open'));
+
+  // Stepper visual updater via MutationObserver on .step elements
+  const stepMeta = [
+    ['Step 1 — Account Details',      'Create your client account to get started'],
+    ['Step 2 — Personal Information', 'Tell us about yourself'],
+    ['Step 3 — Lifestyle & Diet',     'Finalise your nutritional preferences']
+  ];
+  function updateStepper(idx) {
+    for (let i = 1; i <= 3; i++) {
+      const c = document.getElementById('sc' + i);
+      const l = document.getElementById('sl' + i);
+      c.classList.remove('active','done'); l.classList.remove('active');
+      if (i - 1 < idx) { c.classList.add('done'); c.textContent = '✓'; }
+      else if (i - 1 === idx) { c.classList.add('active'); c.textContent = String(i); l.classList.add('active'); }
+      else { c.textContent = String(i); }
+    }
+    for (let c = 1; c <= 2; c++) {
+      document.getElementById('conn' + c).classList.toggle('done', c <= idx);
+    }
+    document.getElementById('stepTitle').textContent = stepMeta[idx][0];
+    document.getElementById('stepDesc').textContent  = stepMeta[idx][1];
+  }
+  $(document).ready(function() {
+    updateStepper(0);
+    const steps = document.querySelectorAll('.step');
+    const mo = new MutationObserver(() => {
+      steps.forEach((s, i) => { if (s.classList.contains('active')) updateStepper(i); });
+    });
+    steps.forEach(s => mo.observe(s, {attributes:true, attributeFilter:['class']}));
+  });
+</script>
+</body>
+</html>

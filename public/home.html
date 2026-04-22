@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NutriPlan Pro — Transform Your Health</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body{background:var(--dark-2);color:var(--white)}
+
+    /* HERO */
+    .hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:var(--dark-2)}
+    .hero-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1800&q=80');background-size:cover;background-position:center 40%;opacity:0.35}
+    .hero-gradient{position:absolute;inset:0;background:linear-gradient(125deg,rgba(10,15,13,0.92) 0%,rgba(14,53,32,0.75) 50%,rgba(22,163,74,0.2) 100%)}
+    .hero-content{position:relative;z-index:2;max-width:720px;padding:0 48px;margin-top:72px}
+    .hero-badge{
+      display:inline-flex;align-items:center;gap:8px;
+      background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.3);
+      padding:7px 18px;border-radius:99px;font-size:12px;font-weight:700;
+      letter-spacing:1.5px;text-transform:uppercase;color:var(--green-400);
+      margin-bottom:28px;animation:fadeUp 0.7s ease 0.1s both;
+    }
+    .hero h1{
+      font-family:var(--font-display);font-size:clamp(38px,5.5vw,72px);font-weight:900;
+      line-height:1.05;color:var(--white);margin-bottom:24px;
+      animation:fadeUp 0.7s ease 0.2s both;
+    }
+    .hero h1 em{font-style:normal;color:var(--green-400)}
+    .hero p{font-size:18px;line-height:1.7;color:rgba(255,255,255,0.72);max-width:540px;margin-bottom:40px;animation:fadeUp 0.7s ease 0.3s both}
+    .hero-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;animation:fadeUp 0.7s ease 0.4s both}
+    .hero-stats{
+      position:absolute;bottom:48px;left:48px;right:48px;z-index:2;
+      display:flex;gap:48px;flex-wrap:wrap;padding:24px 36px;
+      background:rgba(255,255,255,0.05);backdrop-filter:blur(16px);
+      border-radius:var(--radius-md);border:1px solid rgba(255,255,255,0.1);
+      animation:fadeUp 0.7s ease 0.5s both;
+    }
+    .hero-stat h3{font-family:var(--font-display);font-size:30px;font-weight:700;color:var(--white)}
+    .hero-stat span{font-size:13px;color:rgba(255,255,255,0.55)}
+    .hero-stat h3 em{font-style:normal;color:var(--green-400)}
+    .hero-float{position:absolute;right:64px;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;gap:16px;animation:fadeRight 0.8s ease 0.4s both}
+    .float-card{background:rgba(255,255,255,0.08);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.12);border-radius:var(--radius-md);padding:16px 20px;display:flex;align-items:center;gap:14px;min-width:240px}
+    .float-card .fci{width:44px;height:44px;border-radius:12px;background:rgba(34,197,94,0.2);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+    .float-card h4{font-size:14px;font-weight:600;color:var(--white)}
+    .float-card p{font-size:12px;color:rgba(255,255,255,0.55);margin-top:2px}
+
+    /* FEATURES */
+    .sec-features{padding:100px 48px;background:#f7f9f8}
+    .sec-center{text-align:center;max-width:580px;margin:0 auto 60px}
+    .sec-center .section-label{margin-bottom:16px}
+    .sec-center h2{font-family:var(--font-display);font-size:40px;font-weight:700;line-height:1.15;color:var(--dark);margin-bottom:16px}
+    .sec-center p{font-size:16px;color:#6b7c75;line-height:1.7}
+    .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1160px;margin:0 auto}
+    .feat-card{background:var(--white);border-radius:var(--radius-lg);padding:36px 30px;box-shadow:0 2px 16px rgba(0,0,0,0.05);border:1px solid #edf2ef;transition:var(--transition)}
+    .feat-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,0.09);border-color:var(--green-300)}
+    .feat-icon{width:56px;height:56px;border-radius:16px;background:var(--green-50);border:1px solid var(--green-100);display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:22px}
+    .feat-card h3{font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--dark);margin-bottom:10px}
+    .feat-card p{font-size:14.5px;color:#6b7c75;line-height:1.7}
+
+    /* HOW */
+    .sec-how{padding:100px 48px;background:var(--dark-2);position:relative;overflow:hidden}
+    .sec-how::before{content:'';position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1200&q=60');background-size:cover;opacity:0.05}
+    .sec-how .sec-center h2{color:var(--white)}
+    .sec-how .sec-center p{color:rgba(255,255,255,0.55)}
+    .sec-how .section-label{background:rgba(34,197,94,0.15);border-color:rgba(34,197,94,0.3)}
+    .steps-row{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1100px;margin:0 auto;position:relative;z-index:1}
+    .how-step{text-align:center}
+    .how-num{width:56px;height:56px;border-radius:50%;background:var(--green-700);border:2px solid rgba(34,197,94,0.4);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--white);margin:0 auto 20px}
+    .how-step h4{font-size:16px;font-weight:700;color:var(--white);margin-bottom:8px}
+    .how-step p{font-size:13.5px;color:rgba(255,255,255,0.5);line-height:1.6}
+
+    /* TESTIMONIALS */
+    .sec-testi{padding:100px 48px;background:var(--white)}
+    .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1100px;margin:0 auto}
+    .testi-card{background:var(--white);border-radius:var(--radius-lg);padding:32px 28px;box-shadow:0 4px 20px rgba(0,0,0,0.06);border:1px solid #edf2ef;transition:var(--transition);position:relative}
+    .testi-card:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(0,0,0,0.09)}
+    .testi-stars{color:var(--gold);font-size:15px;margin-bottom:16px;letter-spacing:2px}
+    .testi-card blockquote{font-size:15px;line-height:1.7;color:#3a4a42;font-style:italic;margin-bottom:20px;border:none;padding:0}
+    .testi-person{display:flex;align-items:center;gap:12px}
+    .testi-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--green-600),var(--green-400));display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--white);font-weight:700;flex-shrink:0}
+    .testi-person h4{font-size:14px;font-weight:700;color:var(--dark)}
+    .testi-person span{font-size:12px;color:var(--text-dim)}
+    .testi-badge{position:absolute;top:24px;right:24px;background:var(--green-50);color:var(--green-700);font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;border:1px solid var(--green-100)}
+
+    /* CTA */
+    .sec-cta{padding:80px 48px;background:linear-gradient(135deg,var(--green-800) 0%,var(--dark) 100%);position:relative;overflow:hidden}
+    .sec-cta::before{content:'';position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1200&q=60');background-size:cover;opacity:0.08}
+    .cta-inner{max-width:680px;margin:0 auto;text-align:center;position:relative;z-index:1}
+    .cta-inner h2{font-family:var(--font-display);font-size:42px;font-weight:700;color:var(--white);margin-bottom:16px}
+    .cta-inner p{font-size:17px;color:rgba(255,255,255,0.65);margin-bottom:36px}
+    .cta-actions{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+
+    /* FOOTER */
+    .site-footer{background:var(--dark-2);padding:64px 48px 32px;border-top:1px solid var(--border)}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+    .footer-brand-name{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--white);margin-bottom:14px}
+    .footer-brand-name span{color:var(--green-400)}
+    .footer-brand-desc{font-size:14px;color:var(--text-muted);line-height:1.7;max-width:280px}
+    .footer-col h4{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:18px}
+    .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+    .footer-col ul a{font-size:14px;color:rgba(255,255,255,0.5);transition:color var(--transition)}
+    .footer-col ul a:hover{color:var(--green-400)}
+    .footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--text-dim)}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeRight{from{opacity:0;transform:translate(28px,-50%)}to{opacity:1;transform:translate(0,-50%)}}
+
+    @media(max-width:1100px){.hero-float{display:none}}
+    @media(max-width:900px){
+      .hero-content{padding:0 24px}.hero-stats{left:24px;right:24px;gap:24px}
+      .features-grid{grid-template-columns:1fr 1fr}.steps-row{grid-template-columns:1fr 1fr}
+      .testi-grid{grid-template-columns:1fr 1fr}
+      .sec-features,.sec-how,.sec-testi,.sec-cta{padding:70px 24px}
+      .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+    }
+    @media(max-width:600px){
+      .hero h1{font-size:34px}.hero p{font-size:16px}
+      .hero-actions{flex-direction:column;align-items:flex-start}
+      .hero-stats{position:static;margin:40px 16px 0}
+      .features-grid,.steps-row,.testi-grid{grid-template-columns:1fr}
+      .cta-inner h2{font-size:30px}.cta-actions{flex-direction:column}
+      .footer-grid{grid-template-columns:1fr}
+      .footer-bottom{flex-direction:column;gap:8px;text-align:center}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="home.html" class="nav-brand"><span class="leaf">🌿</span>Nutri<span>Plan</span> Pro</a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#testimonials">Results</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="Signin.html" class="btn-nav-ghost">Log In</a>
+    <a href="Signup.html" class="btn-nav-solid">Get Started</a>
+  </div>
+  <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-gradient"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌿 India's #1 Digital Nutrition Platform</div>
+    <h1>Transform Your Health with <em>Expert Diet Plans</em></h1>
+    <p>Personalised nutrition guidance crafted by certified dieticians. Achieve your wellness goals with science-backed meal plans and ongoing expert support.</p>
+    <div class="hero-actions">
+      <a href="Signup.html" class="btn-primary">Start Your Journey →</a>
+      <a href="Signin.html" class="btn-secondary">I Have an Account</a>
+    </div>
+  </div>
+  <div class="hero-float">
+    <div class="float-card"><div class="fci">🥗</div><div><h4>Custom Meal Plans</h4><p>Built for your goals & allergies</p></div></div>
+    <div class="float-card"><div class="fci">📊</div><div><h4>Progress Tracking</h4><p>Monitor your transformation</p></div></div>
+    <div class="float-card"><div class="fci">👩‍⚕️</div><div><h4>Expert Consultation</h4><p>Certified dieticians on call</p></div></div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><h3>12,<em>000</em>+</h3><span>Clients Transformed</span></div>
+    <div class="hero-stat"><h3><em>96</em>%</h3><span>Success Rate</span></div>
+    <div class="hero-stat"><h3><em>50</em>+</h3><span>Expert Dieticians</span></div>
+    <div class="hero-stat"><h3><em>8</em> yrs</h3><span>of Excellence</span></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="sec-features" id="features">
+  <div class="sec-center fade-up">
+    <div class="section-label">Why Choose Us</div>
+    <h2>Everything You Need to Reach Your Health Goals</h2>
+    <p>Our platform combines cutting-edge technology with certified nutrition expertise to deliver results that last.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card fade-up"><div class="feat-icon">🎯</div><h3>Personalised Plans</h3><p>Every diet plan is crafted specifically for you — based on your body metrics, health goals, allergies, and lifestyle habits.</p></div>
+    <div class="feat-card fade-up" style="animation-delay:0.1s"><div class="feat-icon">🥦</div><h3>Science-Backed Nutrition</h3><p>All recommendations are grounded in peer-reviewed nutritional science, reviewed and approved by certified dieticians.</p></div>
+    <div class="feat-card fade-up" style="animation-delay:0.2s"><div class="feat-icon">📱</div><h3>Track Anywhere</h3><p>Access your meal plan, log meals, and monitor progress from any device. Your dietician is always just one click away.</p></div>
+    <div class="feat-card fade-up" style="animation-delay:0.1s"><div class="feat-icon">🔬</div><h3>Medical Diet Support</h3><p>Specialised plans for diabetes, PCOD, thyroid, heart conditions, and other medical dietary requirements.</p></div>
+    <div class="feat-card fade-up" style="animation-delay:0.2s"><div class="feat-icon">🏆</div><h3>Goal-Oriented Approach</h3><p>Whether it's weight loss, muscle gain, or general fitness — we design your programme around what you want to achieve.</p></div>
+    <div class="feat-card fade-up" style="animation-delay:0.3s"><div class="feat-icon">💬</div><h3>Ongoing Support</h3><p>Regular check-ins, adjustments to your plan, and 24/7 chat support to keep you motivated and on track.</p></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec-how" id="how">
+  <div class="sec-center fade-up">
+    <div class="section-label">Simple Process</div>
+    <h2>Start in 4 Easy Steps</h2>
+    <p>Getting your personalised nutrition plan is straightforward. We do the hard work — you enjoy the results.</p>
+  </div>
+  <div class="steps-row">
+    <div class="how-step fade-up"><div class="how-num">1</div><h4>Create Account</h4><p>Sign up in under a minute. No credit card required to get started.</p></div>
+    <div class="how-step fade-up" style="animation-delay:0.15s"><div class="how-num">2</div><h4>Complete Profile</h4><p>Fill in your health details, goals, allergies and dietary preferences.</p></div>
+    <div class="how-step fade-up" style="animation-delay:0.3s"><div class="how-num">3</div><h4>Get Your Plan</h4><p>Receive your bespoke meal plan crafted by a certified nutrition expert.</p></div>
+    <div class="how-step fade-up" style="animation-delay:0.45s"><div class="how-num">4</div><h4>Track & Transform</h4><p>Follow your plan, track progress, and watch your health transform.</p></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec-testi" id="testimonials">
+  <div class="sec-center fade-up">
+    <div class="section-label">Client Results</div>
+    <h2>Real People, Real Transformations</h2>
+    <p>Thousands of clients have changed their lives with NutriPlan Pro.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card fade-up"><div class="testi-badge">Weight Loss</div><div class="testi-stars">★★★★★</div><blockquote>"I lost 18 kg in 5 months following my custom meal plan. The dietician was always available to help. This platform changed my life completely!"</blockquote><div class="testi-person"><div class="testi-avatar">P</div><div><h4>Priya Sharma</h4><span>Mumbai · Lost 18 kg</span></div></div></div>
+    <div class="testi-card fade-up" style="animation-delay:0.1s"><div class="testi-badge">Muscle Gain</div><div class="testi-stars">★★★★★</div><blockquote>"As an athlete, I needed precise macros. NutriPlan Pro gave me exactly that. My performance improved significantly within the first month."</blockquote><div class="testi-person"><div class="testi-avatar">R</div><div><h4>Rahul Verma</h4><span>Delhi · +8 kg Muscle</span></div></div></div>
+    <div class="testi-card fade-up" style="animation-delay:0.2s"><div class="testi-badge">Medical Diet</div><div class="testi-stars">★★★★★</div><blockquote>"Managing my Type 2 diabetes through diet felt impossible until I found NutriPlan Pro. My HbA1c dropped from 9.2 to 6.4 in three months!"</blockquote><div class="testi-person"><div class="testi-avatar">A</div><div><h4>Anita Joshi</h4><span>Pune · Diabetes Managed</span></div></div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="sec-cta" id="contact">
+  <div class="cta-inner">
+    <div class="section-label" style="margin:0 auto 20px;width:fit-content">Start Today</div>
+    <h2>Your Healthiest Year Starts Now</h2>
+    <p>Join over 12,000 clients who have already transformed their health with personalised nutrition plans.</p>
+    <div class="cta-actions">
+      <a href="Signup.html" class="btn-primary" style="font-size:16px;padding:16px 40px">Create Free Account</a>
+      <a href="Signin.html" class="btn-secondary" style="font-size:16px;padding:15px 40px">Log In</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">🌿 Nutri<span>Plan</span> Pro</div>
+      <p class="footer-brand-desc">India's leading digital nutrition platform connecting clients with certified dieticians for personalised wellness journeys.</p>
+    </div>
+    <div class="footer-col"><h4>Platform</h4><ul><li><a href="#features">Features</a></li><li><a href="#how">How It Works</a></li><li><a href="Signup.html">Sign Up</a></li><li><a href="Signin.html">Log In</a></li></ul></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="#">Weight Management</a></li><li><a href="#">Sports Nutrition</a></li><li><a href="#">Medical Diets</a></li><li><a href="#">Child Nutrition</a></li></ul></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="#">About Us</a></li><li><a href="#">Our Dieticians</a></li><li><a href="#">Blog</a></li><li><a href="#">Contact</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 NutriPlan Pro. All rights reserved.</span>
+    <span>Made with 🌿 for healthier lives</span>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
+  document.getElementById('navToggle').addEventListener('click', () => nav.classList.toggle('nav-mobile-open'));
+  const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }), {threshold:0.12});
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
